@@ -11,6 +11,7 @@ using UnityEditor;
 #endif
 using UnityEngine;
 using System;
+using Unity.VisualScripting;
 
 [ExecuteAlways]
 
@@ -18,7 +19,7 @@ using System;
 /// 
 public class HaleakalaDisplay : MonoBehaviour
 {
-    public string APIKey = "";
+    private string APIKey;
 
     private ArcGISMapComponent mapComponent;
 
@@ -27,11 +28,13 @@ public class HaleakalaDisplay : MonoBehaviour
 
     void Start()
     {
-        if (APIKey == "")
-            APIKey = ArcGISProjectSettingsAsset.Instance?.APIKey;
+        APIKey = ArcGISProjectSettingsAsset.Instance?.APIKey;
 
-        if (APIKey == null)
+        if (string.IsNullOrEmpty(APIKey))
+        {
             Debug.LogError("Invalid API key");
+            return;
+        }
 
         CreateArcGISMapComponent();
         CreateArcGISMap();
@@ -73,5 +76,8 @@ public class HaleakalaDisplay : MonoBehaviour
         map.ClippingArea = extent;
 
         mapComponent.View.Map = map;
+
+        // Enable collisions
+        mapComponent.MeshCollidersEnabled = true;
     }
 }
