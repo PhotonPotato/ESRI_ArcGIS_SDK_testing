@@ -10,6 +10,8 @@
 /[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+/ProjectSettings/ArcGISProjectSettings.asset
+/Assets/Resources/ArcGISMapsSDK/ProjectSettings/ArcGISProjectSettingsAsset.asset
 *.log
 
 # MemoryCaptures can get excessive in size.
